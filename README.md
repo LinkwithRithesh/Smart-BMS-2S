@@ -1,105 +1,104 @@
 # Smart BMS Prototype — 2S Li-ion
 
-An ESP32-based 2S Battery Management System prototype with Python-based simulation, monitoring, State of Charge (SoC) estimation, and State of Health (SoH) / Remaining Useful Life (RUL) analysis.
+An **ESP32-based 2S Battery Management System (BMS)** prototype featuring embedded protection firmware, Python-based battery simulation, **State of Charge (SoC)** estimation, and **State of Health (SoH) / Remaining Useful Life (RUL)** analysis.
 
-## Project Features
+> [!WARNING]
+> **Educational Prototype:** This project is an educational engineering prototype, **not** a certified battery protection system. Hardware operation and physical battery protection have not yet been validated.
 
-### Firmware
-- ESP32-based firmware.
-- ADS1115 cell-voltage measurement.
-- INA219 current measurement.
-- NTC temperature monitoring.
-- Overvoltage and undervoltage protection logic.
-- Overcurrent and temperature fault detection.
-- Fault latching and reset conditions.
-- Cell-balancing control logic.
-- Serial telemetry output at 10 Hz.
+---
 
-### Software
-- 1-RC Equivalent Circuit Model (ECM).
-- Extended Kalman Filter (EKF) for SoC estimation.
-- Coulomb-counting comparison.
-- Python fault simulator.
-- Relay-disconnection simulation.
-- CSV logger and Matplotlib dashboard.
-- Linear Regression baseline for SoH/RUL analysis.
+## Table of Contents
+
+- [Features](#features)
+- [Repository Structure](#repository-structure)
+- [Software Setup & Usage](#software-setup--usage)
+- [Validation Status](#validation-status)
+- [Important Limitations](#important-limitations)
+
+---
+
+## Features
+
+### Firmware (ESP32)
+- **Cell Voltage & Current Sensing:** ADS1115 for cell-voltage measurement and INA219 for current measurement.
+- **Thermal Monitoring:** NTC thermistor temperature sensing.
+- **Protection Logic:** Overvoltage, undervoltage, overcurrent, and temperature fault detection.
+- **Fault Handling:** Fault latching and reset conditions.
+- **Cell Balancing:** Active/passive cell-balancing control logic.
+- **Telemetry:** Serial telemetry output at `10 Hz`.
+
+### Software & Simulation (Python)
+- **Battery Modeling:** 1-RC Equivalent Circuit Model (ECM).
+- **SoC Estimation:** Extended Kalman Filter (EKF) with Coulomb-counting comparison.
+- **Fault & Relay Simulation:** Python fault simulator with relay-disconnection simulation.
+- **Visualization & Logging:** CSV data logger and Matplotlib dashboard.
+- **SoH / RUL Analysis:** Linear Regression baseline using NASA battery ageing datasets.
 
 ### Dataset
-NASA battery ageing datasets used:
-- B0005
-- B0006
-- B0007
-- B0018
+Uses the **NASA Battery Ageing Datasets**: `B0005`, `B0006`, `B0007`, and `B0018`.
 
-NASA dataset files are not included in this repository. Obtain them separately and place them inside `data/nasa/`.
+> [!NOTE]
+> NASA dataset files are not included in this repository. Obtain them separately and place them inside `data/nasa/`.
+
+---
 
 ## Repository Structure
 
 ```text
 Smart-BMS-2S/
-├── firmware/
-├── soc/
-├── soh/
-├── dashboard/
+├── firmware/           # ESP32 Arduino firmware
+├── soc/                # SoC estimation (EKF & Coulomb counting)
+├── soh/                # SoH & RUL analysis (Linear Regression baseline)
+├── dashboard/          # Matplotlib telemetry & simulation dashboard
 ├── data/
-│   └── sim_run.csv
-├── results/
-├── simulate_bms.py
-├── fault_simulator.py
-├── run_all_tests.py
-├── requirements.txt
+│   └── sim_run.csv     # Sample simulation output
+├── results/            # Generated plots and analysis outputs
+├── simulate_bms.py     # Main battery simulation script
+├── fault_simulator.py  # Standalone fault & relay-trip simulator
+├── run_all_tests.py    # Combined software test suite
+├── requirements.txt    # Python dependencies
 └── README.md
 ```
 
-## Software Setup
+---
 
-Python 3.11 is used for development.
+## Software Setup & Usage
 
-Install dependencies:
+Developed with **Python 3.11**.
+
+### 1. Install Dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-Run the combined software tests:
+### 2. Run Commands
 
-```powershell
-python run_all_tests.py
-```
+| Task | Command |
+| :--- | :--- |
+| **Run all software tests** | `python run_all_tests.py` |
+| **Run battery simulation** | `python simulate_bms.py` |
+| **Run fault simulator** | `python fault_simulator.py` |
+| **Launch dashboard** | `python dashboard/dashboard.py data/sim_run.csv` |
 
-Run the dashboard:
+---
 
-```powershell
-python dashboard/dashboard.py data/sim_run.csv
-```
+## Validation Status
 
-Run the battery simulation:
+| Component | Status | Notes |
+| :--- | :--- | :--- |
+| **Fault Simulator** | Passed | 27/27 tests passed |
+| **Relay-Disconnection Checks** | Passed | Verified |
+| **Post-Trip Current Verification** | Passed | Verified |
+| **Overcurrent Fault-Latch** | Passed | Verified |
+| **EKF & Coulomb Counting** | Completed | Simulation verified |
+| **SoH / RUL Baseline** | Completed | Linear Regression on NASA dataset |
 
-```powershell
-python simulate_bms.py
-```
-
-Run the fault simulator independently:
-
-```powershell
-python fault_simulator.py
-```
-
-## Current Software Validation
-
-- Fault simulator: 27/27 tests passed.
-- Relay-disconnection checks: passed.
-- Post-trip current verification: passed.
-- Overcurrent fault-latch verification: passed.
-- EKF and Coulomb-counting simulation: completed.
-- SoH/RUL Linear Regression baseline: completed.
+---
 
 ## Important Limitations
 
-- Firmware compilation has been verified using the ESP32 Arduino core.
-- Hardware operation and physical battery protection have not yet been validated.
-- Simulation accuracy does not establish real-battery estimation accuracy.
-- Protection thresholds and sensor calibration require validation against the selected cell specifications and hardware.
-- NASA dataset results are offline experimental results, not live battery predictions.
-
-This is an educational engineering prototype, not a certified battery protection system.
+- **Firmware:** Compilation has been verified using the ESP32 Arduino core, but physical hardware operation has not been tested.
+- **Simulation vs. Reality:** Simulation accuracy does not establish real-battery estimation accuracy.
+- **Calibration:** Protection thresholds and sensor calibration must be validated against your selected cell specifications and hardware.
+- **SoH/RUL:** NASA dataset results are offline experimental benchmarks, not live battery predictions.
