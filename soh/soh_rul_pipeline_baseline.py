@@ -216,7 +216,7 @@ def main():
     for a in ax:
         a.set_xlabel("Cycle"); a.set_ylabel("Capacity (Ah)"); a.grid(True); a.legend()
     plt.tight_layout()
-    out = res_dir / "soh_rul_comparison.png"
+    out = res_dir / "soh_rul_baseline.png"
     plt.savefig(out, dpi=150)
     plt.close()
     print(f"\nSaved plot to: {out}")
