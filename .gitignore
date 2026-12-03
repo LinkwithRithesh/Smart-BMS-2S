@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# NASA datasets
+data/nasa/
+
+# Generated temporary files
+*.log
+*.tmp
+
+# Keep simulation CSV
+!data/sim_run.csv
+
+# Keep main project results
+results/*
+!results/sim_ekf_vs_cc.png
+!results/sim_pack_telemetry.png
+!results/ekf_vs_cc.png
+!results/soh_rul_comparison.png
+!results/soh_rul_baseline.png
+
+# Exclude duplicate experiment folders
+results/test_A_correct_initial_soc/
+results/test_B_wrong_initial_soc/
+# External reference document
+Smart BMS Prototype (Plan B) Step-by-Step Build Guide (1).pdf
